@@ -4,7 +4,7 @@
 
 Built for the FTSM Simulator Challenge, with an English learner interface. This repository contains the current v2 development build; GitHub Pages publishing is configured from the `gh-pages` branch.
 
-**[Open the simulator](https://a215445-coder.github.io/signallab-hci-security/)** · **[Watch the 2–3 minute demo](https://a215445-coder.github.io/signallab-hci-security/demo.html)**
+**[Open the simulator](https://totolindev.github.io/signallab-hci-security/)** · **[Watch the 2–3 minute demo](https://totolindev.github.io/signallab-hci-security/demo.html)**
 
 ## Try it
 
