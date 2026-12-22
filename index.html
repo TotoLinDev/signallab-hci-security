@@ -237,12 +237,20 @@ main{max-width:1440px;padding:28px clamp(20px,5vw,80px) 40px}
 @media(max-width:400px){.case-grid{gap:11px}.file-content{padding:12px}.file-tab{flex-wrap:wrap}.file-content h3{font-size:1rem;min-height:62px}.file-art{padding:8px 10px 0}.file-bottom{font-size:0.6875rem}.files-heading{display:block}.progress-pill{display:inline-block;margin-top:12px}.notebook-summary{display:block}.notebook-progress{display:none}.case-mail .scenario-head.illustrated{grid-template-columns:1fr 70px}.case-mail .scenario-head h1{font-size:1.4375rem}.case-mail .sender-row{gap:7px}.case-mail .sender-data b{font-size:0.75rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.case-file:hover,.btn:hover,.experiment-card:hover{transform:none}}
 </style>
+<style id="project-identity">
+.desk-header .project-identity{display:flex;align-items:center;gap:17px}
+.desk-header .campus-credit{display:grid;gap:3px;padding-right:17px;border-right:1px solid #cbd6e5;line-height:1.15;white-space:nowrap}
+.campus-credit strong{font-size:15px;letter-spacing:.035em;color:#152f58;font-weight:750}
+.campus-credit strong span{color:#b62837}
+.campus-credit small{font-size:12px;font-weight:500;color:#52627a;letter-spacing:.01em}
+@media(max-width:940px){.desk-header .campus-credit{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="app">
  <header class="desk-header">
-  <div><a class="brand" href="#home" aria-label="SignalLab home"><img class="brandmark" width="36" height="36" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHRpdGxlPlNpZ25hbExhYiDigJQgaW52ZXN0aWdhdGUgZW1haWw8L3RpdGxlPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNEN0UyRjEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjciIHk9IjE3IiB3aWR0aD0iNTAiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjMjI1OEVFIi8+CiAgPHBhdGggZD0iTTcuNSAyMC41IDMyIDM3IDU2LjUgMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMxLjUiIGN5PSIzNC41IiByPSIxMS4zIiBmaWxsPSIjMTAyMTNFIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy44Ii8+CiAgPHBhdGggZD0ibTQwLjUgNDMuNSAxMS4yIDguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTIyLjcgMzAuOSA5IDYuMSA4LjktNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+"><span class="brandname">SignalLab</span></a></div>
+  <div class="project-identity"><div class="campus-credit"><strong>UKM <span>·</span> FTSM</strong><small>Student project</small></div><a class="brand" href="#home" aria-label="SignalLab home"><img class="brandmark" width="36" height="36" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHRpdGxlPlNpZ25hbExhYiDigJQgaW52ZXN0aWdhdGUgZW1haWw8L3RpdGxlPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNEN0UyRjEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxyZWN0IHg9IjciIHk9IjE3IiB3aWR0aD0iNTAiIGhlaWdodD0iMzQiIHJ4PSI2IiBmaWxsPSIjMjI1OEVFIi8+CiAgPHBhdGggZD0iTTcuNSAyMC41IDMyIDM3IDU2LjUgMjAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMxLjUiIGN5PSIzNC41IiByPSIxMS4zIiBmaWxsPSIjMTAyMTNFIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy44Ii8+CiAgPHBhdGggZD0ibTQwLjUgNDMuNSAxMS4yIDguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0ibTIyLjcgMzAuOSA5IDYuMSA4LjktNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+"><span class="brandname">SignalLab</span></a></div>
 
   <nav aria-label="Main navigation">
     <button class="navbtn" data-view="home">Practice</button>
