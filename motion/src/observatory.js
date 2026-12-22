@@ -15,8 +15,8 @@ export function createObservatory(host,{reduced=false,onNavigate}={}){
  camera.position.set(7,5.3,10.8);camera.lookAt(0,.65,0);
  const world=new THREE.Group();world.rotation.y=-.12;scene.add(world);
  const geometries=new Set(),materials=new Set(),textures=new Set(),animations=new Set();
- const material=(color,extra={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.4,metalness:.12,...extra});materials.add(m);return m;};
- const navy=material(0x294994),blue=material(0x7694f5),edge=material(0x162b62),paper=material(0xf5f6f8),teal=material(0x3e9ba5),gold=material(0xedbd63,{metalness:.65,roughness:.23}),chrome=material(0xcbdafa,{metalness:.75,roughness:.22});
+ const material=(color,extra={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.62,metalness:.06,...extra});materials.add(m);return m;};
+ const navy=material(0x48699d),blue=material(0x93b3e9),edge=material(0x324d72),paper=material(0xf7f8fa),teal=material(0x4f8495),gold=material(0xbd9b60,{metalness:.4,roughness:.44}),chrome=material(0xa1b3c9,{metalness:.52,roughness:.36});
  const mesh=(g,m,parent=world)=>{geometries.add(g);const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
  function box(w,h,d,m,parent=world,x=0,y=0,z=0,r=.08){
   r=Math.min(r,w/3,h/3,d/3);const s=new THREE.Shape(),a=-w/2,b=-h/2;
@@ -24,9 +24,9 @@ export function createObservatory(host,{reduced=false,onNavigate}={}){
   const g=new THREE.ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:r,bevelThickness:r,curveSegments:5});g.translate(0,0,-(d-2*r)/2);
   const o=mesh(g,m,parent);o.position.set(x,y,z);return o;
  }
- scene.add(new THREE.HemisphereLight(0xeaf0ff,0x354164,3));
- const key=new THREE.DirectionalLight(0xffffff,4.2);key.position.set(-4,7,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6});key.shadow.normalBias=.035;scene.add(key);
- const fill=new THREE.DirectionalLight(0x90b9ff,3);fill.position.set(6,3,-3);scene.add(fill);
+ scene.add(new THREE.HemisphereLight(0xf1f5ff,0x8192a6,2.5));
+ const key=new THREE.DirectionalLight(0xfffcf6,3.4);key.position.set(-4,7,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6});key.shadow.normalBias=.035;scene.add(key);
+ const fill=new THREE.DirectionalLight(0xd6e5fa,1.8);fill.position.set(6,3,-3);scene.add(fill);
  box(6.8,.2,4.8,edge,world,0,-1.15,0,.07);box(6.6,.05,4.6,navy,world,0,-1.02,0,.015);
  // Etched copper routes sit on the top face of the desk and follow its rotation.
  const routes = new Map();
@@ -88,12 +88,12 @@ export function createObservatory(host,{reduced=false,onNavigate}={}){
  const scaleInk=new THREE.LineBasicMaterial({color:0x71fff2});
  geometries.add(scaleGeometry);materials.add(scaleInk);
  lens.add(new THREE.LineSegments(scaleGeometry,scaleInk));
- const glass=material(0xa0d9eb,{transparent:true,opacity:.2,roughness:.05,metalness:.05,depthWrite:false});mesh(new THREE.CircleGeometry(.74,48),glass,lens);
+ const glass=material(0xb7d6ee,{transparent:true,opacity:.13,roughness:.05,metalness:.05,depthWrite:false});mesh(new THREE.CircleGeometry(.74,48),glass,lens);
  box(.21,1.5,.25,edge,lens,0,-1.47,0,.07);box(.26,.19,.29,gold,lens,0,-.86,0,.05);
  const notebook=new THREE.Group();notebook.position.set(1.95,-.76,-1.05);notebook.rotation.set(-Math.PI/2,0,-.22);notebook.userData.route='report';world.add(notebook);
  box(1.28,1.7,.18,teal,notebook);box(.85,.26,.018,paper,notebook,0,.2,.11,.006);box(.06,1.67,.02,edge,notebook,.37,0,.11,.005);
  const identity=new THREE.Group();identity.position.set(-2.4,-.79,1.2);identity.rotation.set(-Math.PI/2,0,.18);identity.userData.route='practice';world.add(identity);box(1.35,.87,.055,paper,identity);box(.35,.46,.014,blue,identity,-.33,0,.04,.004);box(.45,.055,.016,navy,identity,.2,.12,.04,.003);box(.34,.04,.016,teal,identity,.15,-.05,.04,.003);
- const floorM=new THREE.ShadowMaterial({opacity:.25});materials.add(floorM);const floor=mesh(new THREE.CircleGeometry(5,64),floorM,scene);floor.rotation.x=-Math.PI/2;floor.position.y=-1.3;
+ const floorM=new THREE.ShadowMaterial({opacity:.16});materials.add(floorM);const floor=mesh(new THREE.CircleGeometry(5,64),floorM,scene);floor.rotation.x=-Math.PI/2;floor.position.y=-1.3;
  const orbit={x:0,y:-.12};
  for(const item of [mail,lens,notebook,identity]){
   item.userData.restY=item.position.y;
