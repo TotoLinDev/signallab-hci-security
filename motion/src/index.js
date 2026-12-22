@@ -2,19 +2,14 @@ import { gsap } from 'gsap';
 import { createObservatory as createDesk, exhibitFallback } from './observatory.js';
 import { caseVisual } from './case-fallbacks.js';
 
-const preferenceKey='signallab.motion';
-let preference=true;try{preference=localStorage.getItem(preferenceKey)!=='off'}catch{}
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 let context=null,disposeDesk=null,revision=0,pending=null,lastView=null,listeners=null;
 const transient=new Set();
-const reduced=()=>media.matches||!preference;
+const reduced=()=>media.matches;
 const find=s=>document.querySelector(s);
-const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2 6 6 3-6 2-2 7-2-7-6-2 6-3Z"/></svg>';
 function tween(target,vars){if(!target||reduced()||((Array.isArray(target)||target instanceof NodeList)&&!target.length))return;return gsap.to(target,{duration:.28,ease:'power2.out',overwrite:'auto',...vars});}
 function enter(target,vars={}){if(!target||reduced())return;return gsap.fromTo(target,{y:12,opacity:.72,...vars},{y:0,x:0,opacity:1,rotationX:0,rotationY:0,scale:1,duration:.35,ease:'power3.out',clearProps:'transform,opacity'});}
 function clean(){listeners?.abort();listeners=null;revision++;disposeDesk?.();disposeDesk=null;context?.revert();context=null;}
-function refreshControl(){const b=find('#motionToggle');if(!b)return;b.setAttribute('aria-pressed',String(!reduced()));b.disabled=media.matches;document.documentElement.dataset.motion=reduced()?'off':'on';b.setAttribute('aria-label',media.matches?'Animation reduced by system settings':reduced()?'Turn on animation':'Pause animation');b.innerHTML=icon+`<span>Motion ${reduced()?'off':'on'}</span>`;b.title=media.matches?'Your system preference reduces animation':'Toggle decorative animation';}
-function setupControl(){if(find('#motionToggle'))return;const b=document.createElement('button');b.id='motionToggle';b.className='motion-toggle';b.type='button';document.querySelector('.header-guide')?.before(b);b.addEventListener('click',()=>{preference=media.matches?false:!preference;try{localStorage.setItem(preferenceKey,preference?'on':'off')}catch{}mount({view:lastView,force:true})});refreshControl();}
 function flyClue(action){const target=find(`[data-clue="${action.clue}"]`);if(!target)return;target.classList.add('scan-in');enter(target,{y:10,opacity:.65});const source=find(`[data-evidence-source="${action.clue}"]`);if(!source)return;const from=source.getBoundingClientRect(),to=target.getBoundingClientRect();if(to.top>innerHeight||to.bottom<0)return;
  const chip=document.createElement('span');chip.className='clue-flight';chip.textContent=action.clue==='sender'?'01':'02';chip.setAttribute('aria-hidden','true');chip.style.left=`${Math.min(innerWidth-40,from.right-20)}px`;chip.style.top=`${Math.max(10,Math.min(innerHeight-40,from.top))}px`;document.body.append(chip);transient.add(chip);const removeChip=()=>{chip.remove();transient.delete(chip)};gsap.to(chip,{x:to.left+15-parseFloat(chip.style.left),y:to.top+14-parseFloat(chip.style.top),scale:.75,rotation:8,opacity:0,duration:.48,ease:'power2.inOut',onComplete:removeChip,onInterrupt:removeChip});
  tween(source,{boxShadow:'0 0 0 3px #43b7bd',duration:.12,onComplete:()=>gsap.to(source,{boxShadow:'0 0 0 0px transparent',duration:.35,clearProps:'boxShadow'})});
@@ -57,7 +52,7 @@ function bindCards(root){
 }
 function mount({view='home'}={}){
  clean();lastView=view;const ticket=revision,action=pending;
- queueMicrotask(()=>{if(ticket!==revision)return;setupControl();refreshControl();const root=find('#main');if(!root)return;
+ queueMicrotask(()=>{if(ticket!==revision)return;document.documentElement.dataset.motion=reduced()?'off':'on';const root=find('#main');if(!root)return;
   root.dataset.view=view;
   listeners=new AbortController();
   context=gsap.context(()=>{
@@ -76,7 +71,7 @@ function mount({view='home'}={}){
   const host=find('#deskScene');if(host){try{disposeDesk=createDesk(host,{reduced:reduced(),onNavigate:route=>{if(route==='practice')find('.home-next, .hero-start')?.click();else document.querySelector(`[data-view="${route==='report'?'report':'experiments'}"]`)?.click()}})}catch(e){host.dataset.scene='fallback';host.querySelector('canvas')?.remove();console.warn('SignalLab: static illustration retained.',e.message)}}
  });
 }
-function capture(event){const button=event.target.closest('button');if(!button||button.disabled||button.id==='motionToggle')return;
+function capture(event){const button=event.target.closest('button');if(!button||button.disabled)return;
  const rect=button.getBoundingClientRect();let kind='button',clue=null,closing=false;const id=button.id;
  if(button.dataset.inspect){kind='inspect';clue=button.dataset.inspect;closing=button.getAttribute('aria-expanded')==='true';}
  else if(button.dataset.answer)kind='answer';else if(button.dataset.openCase!==undefined||button.dataset.jump!==undefined||button.dataset.reviewOne!==undefined)kind='case';else if(id==='readyDecision'||id==='backInspect')kind='decide';else if(id==='retryScenario')kind='retry';else if(id==='next'||id==='previous'||id==='openTransfer'||id==='confirmReset'||button.closest('#transferForm'))kind='next';else if(button.dataset.recall!==undefined||id==='resetRecall')kind='recall';else if(button.dataset.openview||button.dataset.view)kind='route';
