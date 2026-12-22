@@ -170,3 +170,9 @@ The previous version had real-browser tests, but automated browser access to thi
 - [ ] Actual peer trial, lecture material accuracy check, optional lecturer review and participant approval.
 
 Do not count source-level checks or historical browser checks as new peer evidence. Final demo footage is intentionally deferred.
+
+### Published-build browser verification — 22 December 2026
+
+GitHub main was updated through PR #1; the seven release files were matched against the development copy by Git blob hash. The first Sky Cobalt Pages deployment completed successfully. On the deployed build, the Chrome desktop home rendered all seven photographs; all six case links were present. The first case revealed both actual fictional addresses and enabled the decision stage. Experiments, Design Lab, Warning Policy, Notebook, Transfer and Research & guide opened. The policy prediction gate disabled Run before selection; the incorrect prediction prompted constructive feedback. At threshold 4, the output was 4/8 warnings and 6 cost points. Pinning 4 and testing 2 produced 6/8 warnings and 2 points, with L3 and P4 changing lanes. The empty notebook exposed three recall questions; Transfer Save was disabled before an action/reason. No sample learning answers were submitted to the user's stored record.
+
+At a Chrome viewport of 390 × 844, switching across the eight main routes produced no document-width overflow or out-of-viewport visible buttons, selects, inputs or regions in the inspected states. The mobile navigation select was widened to accommodate long workspace names. These are selected browser and responsive checks, not full keyboard, physical-device or learner trials. Human checks and the final video remain pending.
