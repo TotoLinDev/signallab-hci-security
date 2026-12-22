@@ -12,13 +12,13 @@ From this directory, run `npm ci`, then `npm run build`. From the repository roo
 - [src/desk.js](src/desk.js): earlier procedural desk, retained as unused source.
 - [src/case-scenes.js](src/case-scenes.js): earlier procedural dioramas retained as unused source, excluded from the current runtime.
 - [src/case-fallbacks.js](src/case-fallbacks.js): six generated keyword images and neutral topic captions.
-- [src/index.js](src/index.js): GSAP event feedback, page/step transitions, clue transfer, case-folder overlays, disclosures, motion control and lifecycle cleanup.
+- [src/index.js](src/index.js): GSAP event feedback, page/step transitions, clue transfer, case-folder overlays, disclosures, reduced-motion handling and lifecycle cleanup.
 - [src/motion.css](src/motion.css): scene layout, folder layers, transient clue styles and responsive presentation.
 - [src/palette.css](src/palette.css): shared fog-white/navy base, blue actions, purple experiments, teal evidence/notebook, semantic feedback and six topic accents. Topic colors identify subjects, not case verdicts. The build embeds this after motion layout CSS.
 - [src/exhibition.css](src/exhibition.css): current dark hero, editorial case collection, typography and responsive reading layout. Applied after the earlier palette.
 - [build.cjs](build.cjs): builds an IIFE with Three.js and GSAP embedded for `file://` use without runtime fetches or module imports.
 
-The message, magnifier and notebook in the 3D exhibit link to practice, experiments and notebook. They are supplementary shortcuts; keyboard users have equivalent visible HTML buttons. WebGL failure keeps the mail SVG visible. Reduced motion renders a still scene, removes decorative transitions and follows the operating-system setting. The manual motion preference is separate from learning data.
+The message, magnifier and notebook in the 3D exhibit link to practice, experiments and notebook. They are supplementary shortcuts; keyboard users have equivalent visible HTML buttons. WebGL failure keeps the mail SVG visible. Reduced motion renders a still scene, removes decorative transitions and follows the operating-system setting.
 
 Rendering stops after short interaction bursts, when the scene is offscreen, or when the tab is hidden. Leaving the view disposes geometry, materials, textures and the WebGL renderer. Transition overlays do not intercept clicks. Decisions are saved before animation; animation never determines their grade.
 
@@ -44,3 +44,7 @@ No downloaded 3D models, external textures, analytics or runtime asset services 
 All six use literal subjects derived from the case text in a consistent clay illustration style. These are generated raster images, not live 3D models. Only topic IDs select the image; correctness, domains and inspected evidence do not. Homepage cards, case details and Design Lab reuse the same corresponding image. GSAP retains card movement and opening feedback; the separate home desk remains real-time 3D. No animation is required to open a case or submit a decision.
 
 Current original PNGs, optimized JPEGs and exact built-in image-generation prompts are in [assets/exhibition](assets/exhibition/README.md). The build embeds JPEG data URLs in the standalone HTML for offline use. The former clay collection is preserved in [assets/keywords](assets/keywords/README.md). The six current illustrations use rich subject-specific studio backgrounds and paper/metal/glass materials; research depicts an invitation rather than assuming a laboratory discipline. System Avenir Next/Condensed, Trebuchet and sans-serif fallbacks require no external font download.
+
+## Sky Cobalt update
+
+The newest light UI theme is in `../ui/sky.css` and seven optimized photo assets in `../ui/photos/`. The field desk is optional. Motion follows system preferences and the manual preference control; the new card design does not depend on tilt. The build calls `../scripts/build-sky.cjs` after embedding the motion bundle, so the updated CSS and photos remain embedded. Run both `node scripts/check.cjs` and `node scripts/check-sky.cjs` from the repository root.
