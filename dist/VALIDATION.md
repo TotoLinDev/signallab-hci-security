@@ -199,3 +199,26 @@ Scope: the published desktop simulator at commit `c096d5a`, using an independent
 **Defect found and corrected:** The account-expiry card showed an incorrectly centered crop of the original six-tile campus image. Re-extracted the upper-left student-ID panel, rebuilt embedded assets and reran both regression scripts successfully. The correction changes the image only; scenario content, scores, interactions, logo and video were left unchanged.
 
 **Still pending:** course-content review, actual peer trials, participant/lecturer review and the final competition video. System reduced-motion handling was retained in source but not independently switched during this desktop browser run.
+
+### Exhaustive desktop interaction and design audit — 22 December 2026
+
+The published build was exercised in an isolated desktop browser at 1280 × 720. This was an interactive software QA session, not a learner study. Results supersede the earlier documentation-link limitations.
+
+| Area | Actual control coverage and outcome |
+|---|---|
+| Navigation | Main navigation, research, skip link, home action, six case cards, experiment CTAs and both laboratory tabs opened the intended views. |
+| 3D field desk | Open/close, the three text shortcuts and the three object destinations worked; a click near the envelope centre unexpectedly opened experiments. Recorded as a hit-testing issue. |
+| Practice | Six scenario menu entries; six email destination controls and sender controls; evidence reveal, hide and locate; help, hints, all three profiles, inline sender; all decision and confidence options; previous/next and retry, feedback and review navigation exercised. Simulated links intentionally reveal evidence rather than navigating to an external phishing address. |
+| Notebook | All six completed and all six pending case rows; continued practice, missed review and exit/finish; statistics and condition disclosures; nine recall answers, missed-idea review, retry, report download, reset cancel and confirm. After confirmed reset the notebook returned to 0/6 with transfer and recall cleared. |
+| Transfer | Eighteen action/reason choices and nine confidence choices exercised; Save guarded by required selections; resume preserved the first round; three explanations and learning-record download worked. |
+| Warning design | Six case choices, three warning profiles, comparison toggle, inline sender toggle, both evidence reveals/hides and preview link worked. |
+| Warning policy | Three predictions, Run gating, eight mail-route detail cards, threshold and both cost sliders including boundary values, comparison preset, pin, reset, alternate values and disclosures worked. Existing pin button actually replaces the reference rather than unpinning; its former label was ambiguous. |
+| Research | Three external links opened NIST, the CMU-hosted PDF URL, and the DOI's correct Springer article. Four project-document downloads triggered successfully. Teacher steps opened as raw Markdown instead of downloading. |
+| Previous demo | Existing 174.421-second video loaded (readyState 4); play/pause changed state, MP4 download triggered, transcript and validation links opened, and return link navigated to Home. Video content was not regenerated. |
+| Runtime | No error-level console entries returned for the inspected application tab. No existing user learner record was modified. |
+
+Visual audit: repeated homepage experiments entry, unclear field-desk wording, inconsistent document interactions, a non-linked brand, and large empty notebook columns were identified. Further refinement candidates include heavy hero typography, synthetic-looking campus imagery, repeated explanatory panels, and the long warning-policy results column. Image provenance and the AI design log remain disclosed.
+
+Development corrections: narrowed 3D picking to actual mesh surfaces (decorative lines no longer intercept clicks) and capture the selected object at pointer-down; made the brand a conventional home link; removed the duplicate homepage experiment action; clarified the 3D instruction and the policy pin/update label (including rerender); made teacher steps download consistently; compacted the notebook's one-populated-group desktop layout. Both Node validation commands passed. The original recorded click outcomes apply to the pre-correction deployed build; deployment and targeted recheck of the corrections must be confirmed separately.
+
+No change to authored message content, warning scores, curriculum, learning record format, or existing demonstration video. Real peer and lecturer validation remain pending.
