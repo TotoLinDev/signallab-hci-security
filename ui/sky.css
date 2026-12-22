@@ -119,8 +119,6 @@ body{font-size:16px;line-height:1.52}
 .desk-header>div:first-child{flex-shrink:0}.desk-header .brand{gap:9px}.desk-header .brandmark{width:32px;height:32px}
 .desk-header nav{display:flex;align-items:center;flex:1;gap:4px;border:none;margin:0;padding:0;justify-content:flex-start;width:auto}
 .desk-header .header-guide{margin:0;min-height:44px;padding:9px 12px;border:1px solid transparent;border-radius:7px;white-space:nowrap;font-weight:650}
-.desk-header .motion-toggle{border:1px solid var(--line);background:#fff;color:#355073;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;min-height:44px;border-radius:7px;white-space:nowrap;font-size:.83rem}
-.desk-header .motion-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .desk-header .workspace-picker{display:none}
 main{width:100%;max-width:1440px;margin-inline:auto;padding:25px 44px 34px;min-height:calc(100vh - 72px)}
 main[data-view="home"]{padding-top:24px}
@@ -362,8 +360,7 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
  .desk-header .brandmark{width:28px;height:28px}
  .desk-header .brandname{font-size:1.14rem}
  .desk-header nav,.desk-header .header-guide{display:none!important}
- .desk-header .motion-toggle{margin-left:auto;padding:8px;min-width:36px;min-height:38px;font-size:.75rem}
- .desk-header .workspace-picker{display:flex!important;width:100%;gap:4px;align-items:center;font-size:0!important;margin:0!important;min-width:0}
+ .desk-header .workspace-picker{display:flex!important;flex:1;justify-content:flex-end;width:auto;gap:4px;align-items:center;font-size:0!important;margin:0 0 0 auto!important;min-width:0}
  .desk-header .workspace-picker select{font-size:.8rem!important;width:100%;max-width:220px;min-height:38px;padding:6px!important}
  main,main[data-view=home]{padding:16px 16px 28px;min-height:calc(100vh - 58px)}
  main>.intro{margin-bottom:16px;padding-bottom:12px;align-items:flex-start;flex-wrap:wrap}
@@ -430,7 +427,6 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
 }
 @media(max-width:360px){
  .desk-header{padding-inline:10px;gap:5px}
- .desk-header .motion-toggle span{display:none}
  .desk-header .workspace-picker select{max-width:200px}
  main,main[data-view=home]{padding-inline:12px}
  .policy-tools{flex-wrap:wrap}
