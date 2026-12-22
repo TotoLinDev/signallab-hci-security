@@ -110,7 +110,7 @@ export function createObservatory(host,{reduced=false,onNavigate}={}){
  const ro=new ResizeObserver(resize);ro.observe(host);const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){resize();wake(100);}else renderer.setAnimationLoop(null);},{threshold:.01});io.observe(host);
  const visibility=()=>{if(document.hidden)renderer.setAnimationLoop(null);else if(visible)wake(100);};document.addEventListener('visibilitychange',visibility);
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
- function pick(e){const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);for(const hit of ray.intersectObjects(world.children,true)){let o=hit.object;while(o&&o!==world){if(o.userData.route)return o;o=o.parent;}}return null;}
+ function pick(e){const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);for(const hit of ray.intersectObjects([mail,lens,notebook,identity],true)){if(!hit.object.isMesh)continue;let o=hit.object;while(o&&o!==world){if(o.userData.route)return o;o=o.parent;}}return null;}
  function restoreItem(item){
   if(!item)return;
   track(gsap.to(item.position,{y:item.userData.restY,duration:.35,overwrite:'auto'}));
@@ -159,16 +159,16 @@ export function createObservatory(host,{reduced=false,onNavigate}={}){
  function leave(){if(reduced||down?.dragged)return;clearHover();setView();canvas.style.cursor='grab';}
  function press(e){
   if(e.button!==0)return;
-  down={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:orbit.y,pitch:orbit.x,dragged:false};
+  down={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:orbit.y,pitch:orbit.x,dragged:false,object:pick(e)};
   if(e.pointerType!=='touch'&&!reduced)canvas.setPointerCapture(e.pointerId);
  }
  function release(e){
   if(!down||down.id!==e.pointerId)return;
-  const clicked=!down.dragged&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6;
+  const clicked=!down.dragged&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6,object=down.object;
   down=null;delete host.dataset.dragging;
   if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);
   canvas.style.cursor='grab';
-  if(clicked){const object=pick(e);if(object)onNavigate?.(object.userData.route);}
+  if(clicked&&object)onNavigate?.(object.userData.route);
  }
  function cancel(){down=null;delete host.dataset.dragging;clearHover();setView();canvas.style.cursor='grab';}
  function lost(e){e.preventDefault();host.dataset.scene='fallback';canvas.hidden=true;renderer.setAnimationLoop(null);}
