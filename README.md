@@ -1,4 +1,4 @@
-# SignalLab
+# InboxLens
 
 **The human side of cybersecurity.** An interactive learning simulator connecting phishing decisions, security-interface design and warning-policy trade-offs.
 
