@@ -47,4 +47,4 @@ Current original PNGs, optimized JPEGs and exact built-in image-generation promp
 
 ## Sky Cobalt update
 
-The newest light UI theme is in `../ui/sky.css` and seven optimized photo assets in `../ui/photos/`. The field desk is optional. Motion follows system preferences and the manual preference control; the new card design does not depend on tilt. The build calls `../scripts/build-sky.cjs` after embedding the motion bundle, so the updated CSS and photos remain embedded. Run both `node scripts/check.cjs` and `node scripts/check-sky.cjs` from the repository root.
+The newest light UI theme is in `../ui/sky.css` and seven optimized photo assets in `../ui/photos/`. The field desk is optional. Motion is enabled by default and follows system reduced-motion preferences without an in-app toggle; the new card design does not depend on tilt. The build calls `../scripts/build-sky.cjs` after embedding the motion bundle, so the updated CSS and photos remain embedded. Run both `node scripts/check.cjs` and `node scripts/check-sky.cjs` from the repository root.
