@@ -41,7 +41,7 @@ Use the trace table, boundary cases, content-reference check, actual peer trial 
 
 ## Step 5 — Share and submit
 
-[Public repository](https://github.com/a215445-coder/signallab-hci-security) and [GitHub Pages](https://a215445-coder.github.io/signallab-hci-security/) exist. Pages serves the standalone files from the gh-pages branch. The guided demonstration video is available at [demo.html](demo.html); participant video review, participant details, registration and actual human reviews remain pending. The kit requires a 2–3 minute video and short documentation; no live presentation. One entry per student.
+[Public repository](https://github.com/TotoLinDev/signallab-hci-security) and [GitHub Pages](https://totolindev.github.io/signallab-hci-security/) exist. Pages serves the standalone files from the gh-pages branch. The guided demonstration video is available at [demo.html](demo.html); participant video review, participant details, registration and actual human reviews remain pending. The kit requires a 2–3 minute video and short documentation; no live presentation. One entry per student.
 
 ## Follow-up verification
 
@@ -57,3 +57,8 @@ Executed in the documented order in this conversation: foundation/rule check →
 Audit trace: P3 has cue values [1,0,1,0] and weights [3,3,1,2]; 3+0+1+0=4. At threshold 4 it warns (4 ≥ 4), so the authored phishing label produces TP. At threshold 5 it does not warn, producing FN and 5 cost points at default weights. Browser output at threshold 4 matched; both calculations are included in the automated model checks. A second human’s hand-worked confirmation remains pending.
 
 Boundaries: threshold 0 warns on all eight; threshold 10 warns on none; negative or noninteger thresholds are rejected by the model. UI ranges prevent those invalid values. Accuracy references remain the NIST guide and the original research recorded in the AI log; lecture-note alignment, peer trial and optional lecturer review are not marked complete.
+
+
+## Sky Cobalt update — 22 December 2026
+
+The design and implementation update retains the actual scenario dataset and rule calculations. The home now leads into Inspect → Decide → Explain; three authored levels retain performance-based recommendations, Mira and contextual hints. The policy lab gates results with a prediction, provides adjustable thresholds and costs, comparison and the per-message rule trace. The notebook provides progress, first attempts, review of missed cases, returning recall and transfer results. The reporting and research pages explain the limitations and pending human checks. The current Sky Cobalt release is prepared for GitHub Pages. The existing demo video has not been replaced.

@@ -1,4 +1,4 @@
-# SignalLab v2 · The Human Side of Security
+# SignalLab · Sky Cobalt UI update
 
 An interactive **Cybersecurity × Human–Computer Interaction** learning simulator for the FTSM Interactive Learning Simulator Challenge.
 
@@ -6,7 +6,7 @@ An interactive **Cybersecurity × Human–Computer Interaction** learning simula
 
 Students inspect fictional campus messages, redesign warnings, adjust an explicit warning policy and apply what they learned to fresh cases. The simulator runs in the browser with no installation, account or backend required.
 
-[GitHub repository](https://github.com/a215445-coder/signallab-hci-security) · [Start locally](#start-locally) · [Explore the simulator](#explore-the-simulator) · [Competition alignment](#competition-alignment) · [Research and limits](#research-and-limits) · [Submission status](#submission-status)
+[GitHub repository](https://github.com/TotoLinDev/signallab-hci-security) · [Start locally](#start-locally) · [Explore the simulator](#explore-the-simulator) · [Competition alignment](#competition-alignment) · [Research and limits](#research-and-limits) · [Submission status](#submission-status)
 
 ## Start locally
 
@@ -20,11 +20,11 @@ python3 -m http.server 8000 --directory dist
 
 Then open [the local simulator](http://localhost:8000). Keep the companion Markdown documents in `dist` so the app's documentation downloads remain available.
 
-For GitHub Pages, publish the **contents of `dist`** as the site artifact. The hosted site should have `index.html` at its URL root. The development repository is [a215445-coder/signallab-hci-security](https://github.com/a215445-coder/signallab-hci-security). GitHub Pages publishing is configured from the `gh-pages` branch: [Open SignalLab](https://a215445-coder.github.io/signallab-hci-security/).
+For GitHub Pages, publish the **contents of `dist`** as the site artifact. The hosted site should have `index.html` at its URL root. The development repository is [TotoLinDev/signallab-hci-security](https://github.com/TotoLinDev/signallab-hci-security). GitHub Pages publishing is configured from the `gh-pages` branch: [Open SignalLab](https://totolindev.github.io/signallab-hci-security/).
 
 ## Explore the simulator
 
-The investigation-room home groups the app into **Practice**, **Experiments** and **My notebook**. Research & guide remains a secondary header link. Practice opens an illustrated case file, reveals the decision controls when the learner is ready, then presents evidence-based feedback with the next case nearby. Inspection is optional; settings and Mira hints are available on demand. Warning conditions still appear before a decision is recorded.
+The light campus-investigation home groups the app into **Practice**, **Experiments** and **My notebook**. Research & guide remains a secondary header link. Practice opens an illustrated case file, reveals the decision controls when the learner is ready, then presents evidence-based feedback with the next case nearby. Inspection is optional; settings and Mira hints are available on demand. Warning conditions still appear before a decision is recorded.
 
 Experiments contains the warning-design and warning-policy activities. My notebook leads with progress and a next action; detailed statistics, condition counts and recall questions expand separately. The three-case transfer exercise remains available from the notebook, with feedback withheld until all three answers are saved.
 
@@ -67,13 +67,14 @@ Official sources: [competition announcement](https://www.ftsm.ukm.my/cabaransimu
 ## Research and limits
 
 - **Dawkins & Jacobs (2023), NIST Phish Scale User Guide, TN 2276.** [Publication](https://doi.org/10.6028/NIST.TN.2276). Informs attention to message cues and recipient context.
+- **Jampen et al. (2020), anti-phishing training literature review.** [DOI](https://doi.org/10.1186/s13673-020-00237-7). Informs contextual feedback, difficulty progression and retrieval/review.
 - **Egelman, Cranor & Hong (2008), You've Been Warned, CHI.** [DOI](https://doi.org/10.1145/1357054.1357219) · [author-hosted paper](https://www.cs.cmu.edu/~jasonh/publications/chi2008-active-warnings-study-final.pdf). Motivates examination of security-warning interfaces.
 
 The policy lab uses an **authored synthetic dataset**, cue weights and illustrative cost units. It is not a deployed phishing detector or the formal NIST Phish Scale. Its counts describe that fixture batch; they do not predict human behaviour, real-world risk or warning fatigue. The warning variants are original teaching designs, not replicas of the published experiment.
 
 Practice records describe the local session. On-screen support and repeated exposure affect performance. The first Transfer check run is separate from guided practice, but three fresh cases are not a validated assessment or proof of learning improvement.
 
-Generative AI assisted with drafting, implementation and revision. References were located through web research; **Scopus AI and NotebookLM use is not claimed**. Peer feedback and lecturer approval must be recorded only after real review.
+Generative AI assisted with drafting, implementation and revision. Initial references were located through web research. On 5 November, a Scopus AI search and NotebookLM full-text import were actually performed as documented in the AI design log. Peer feedback and lecturer approval must be recorded only after real review. The Sky Cobalt build is the updated source; final demo video and human validation remain pending.
 
 Fictional message links never open a real destination. The app collects no credentials and uses browser-local progress storage; exporting creates a local JSON file.
 
@@ -96,18 +97,18 @@ The app's **Research & guide** workspace provides direct downloads of the suppor
 | Required detail | Status |
 |---|---|
 | Participant name / matric number | TO BE COMPLETED |
-| Official course code and title | TO BE COMPLETED |
-| GitHub repository | [Development repository](https://github.com/a215445-coder/signallab-hci-security); public repository |
-| GitHub Pages link | [Open SignalLab](https://a215445-coder.github.io/signallab-hci-security/) |
-| Actual 2–3 minute demo video | TO BE RECORDED |
+| Official course code and title | TK2233 Cybersecurity; lecture-specific coverage to be confirmed |
+| GitHub repository | [Development repository](https://github.com/TotoLinDev/signallab-hci-security); public repository |
+| GitHub Pages link | [Open SignalLab](https://totolindev.github.io/signallab-hci-security/) |
+| Actual 2–3 minute demo video | Previous demo available; final Sky Cobalt demonstration deferred |
 | Peer trial findings | Record actual results in `dist/VALIDATION.md` |
 | Lecturer concept review | PENDING — encouraged by the teaching kit |
 
 The published rules specify **one entry per student**. If the project was developed as a group, confirm the entry arrangement with the organiser. Registration closes **18 December 2026**; submission is **4–17 January 2027** according to the checked pages. Recheck the official announcement before submitting.
 
-## Demonstration video
+## Previous demonstration video
 
-[Watch the 2 minute 54 second demo](https://a215445-coder.github.io/signallab-hci-security/demo.html). Real browser interactions, edited with English synthetic narration, on-screen captions and focus zooms. [Transcript](media/demo-transcript-v13.md). Participant sign-off remains pending; this is not learner-study footage.
+[Watch the 2 minute 54 second demo](https://totolindev.github.io/signallab-hci-security/demo.html). Real browser interactions, edited with English synthetic narration, on-screen captions and focus zooms. [Transcript](media/demo-transcript-v13.md). Participant sign-off remains pending; this is not learner-study footage. This video shows the previous interface, not the Sky Cobalt update.
 
 ## TK2233 research follow-up
 
