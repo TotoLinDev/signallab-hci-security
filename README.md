@@ -35,7 +35,7 @@ For a local web preview, run `python3 -m http.server 8767 --directory dist` from
 
 Run `node scripts/check.cjs` to check JavaScript syntax and the actual embedded policy model against hand-calculated expectations.
 
-The updated interface uses a light sky-blue/cobalt design, original campus photographs, a three-step learning path and responsive layouts. The optional Three.js field desk uses GSAP motion with a static fallback, system reduced-motion support and a manual motion preference. All runtime code and optimized case images are embedded in the standalone HTML. Editable sources are in [motion/README.md](motion/README.md) and `ui/`; rebuild with `node motion/build.cjs`.
+The updated interface uses a light sky-blue/cobalt design, original campus photographs, a three-step learning path and responsive layouts. The optional Three.js field desk uses GSAP motion with a static fallback, system reduced-motion support; effects are enabled by default without an in-app toggle. All runtime code and optimized case images are embedded in the standalone HTML. Editable sources are in [motion/README.md](motion/README.md) and `ui/`; rebuild with `node motion/build.cjs`.
 
 ## Competition focus
 
