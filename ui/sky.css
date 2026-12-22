@@ -432,3 +432,13 @@ html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *:
  .policy-tools{flex-wrap:wrap}
  .policy-cost{display:block}
 }
+
+/* Desktop interaction polish: conventional logo link, quieter single CTA,
+   and no half-empty notebook when all cases occupy one group. */
+.desk-header a.brand{text-decoration:none;color:inherit;cursor:pointer}
+.desk-header a.brand:focus-visible{outline:2px solid #2258ee;outline-offset:4px;border-radius:6px}
+@media(min-width:900px){
+ .case-files .files-heading{grid-template-columns:minmax(0,1fr) auto}
+ .completion-groups.all-complete,.completion-groups.none-complete{grid-template-columns:1fr}
+ .completion-groups.all-complete>section:first-child,.completion-groups.none-complete>section:last-child{padding-top:10px;padding-bottom:10px}
+}
