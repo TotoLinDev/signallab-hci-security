@@ -166,7 +166,7 @@ The previous version had real-browser tests, but automated browser access to thi
 - [ ] Design Lab profile selection, sender toggle and comparison; keyboard focus and touch controls work.
 - [ ] Policy prediction gate, wrong-prediction explanation, threshold 4 vs 2 (4/8 vs 6/8 warnings, 6 vs 2 default cost points), trace for L3 and P4, cost changes and 0/10 boundaries.
 - [ ] Complete/retry cases, recall missed items after reload, export and reset dialog; confirm existing stored records are preserved.
-- [ ] Transfer actions and reasons, deferred results, first-round persistence; Research & guide links; reduced-motion and manual motion selection.
+- [ ] Transfer actions and reasons, deferred results, first-round persistence; Research & guide links; system reduced-motion handling and default animation effects.
 - [ ] Actual peer trial, lecture material accuracy check, optional lecturer review and participant approval.
 
 Do not count source-level checks or historical browser checks as new peer evidence. Final demo footage is intentionally deferred.
