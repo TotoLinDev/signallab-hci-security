@@ -150,3 +150,23 @@ A roughly 2 minute 54 second video presents real browser interactions with Engli
 ### Copy-ready peer task (about 10 minutes)
 
 Open the simulator in a fresh browser profile, inspect one fictional message, predict the effect of lowering the threshold, compare thresholds 4 and 2, and explain one missed threat and one false alarm. Complete the three fresh cases without coaching. Record an anonymous participant code, any confusing wording, the first-run action/reason result, and one suggested improvement in the table above. Do not reset a participant’s first run during the trial.
+
+## Sky Cobalt development update — 22 December 2026
+
+The development copy was rebuilt and checked with:
+
+- `node scripts/check.cjs` — PASS: JavaScript syntax, 11 hand-calculated thresholds (0–10), class totals, monotonicity, costs, invalid inputs, legacy/damaged progress and storage failure/recovery.
+- `node scripts/check-sky.cjs` — PASS: all eight route templates execute against DOM-shaped test doubles, seven photo assets are embedded, five DDA cases (upgrade, downgrade, cautious alternative and both boundaries), returning recall, transfer scoring and first-attempt/missed-case statistics. This does **not** establish real browser interaction or visual layout correctness.
+- Sky CSS parsed with tinycss2: 351 top-level rules, no parser errors.
+- Existing MP4 compared byte-for-byte with the previous local version; unchanged.
+
+The previous version had real-browser tests, but automated browser access to this new local development copy was not available. Before competition submission and recording, confirm the following on a desktop and a phone:
+
+- [ ] Fresh home, all six cases, all three decisions and feedback states; verify no horizontal clipping and long email/domain text wraps.
+- [ ] Design Lab profile selection, sender toggle and comparison; keyboard focus and touch controls work.
+- [ ] Policy prediction gate, wrong-prediction explanation, threshold 4 vs 2 (4/8 vs 6/8 warnings, 6 vs 2 default cost points), trace for L3 and P4, cost changes and 0/10 boundaries.
+- [ ] Complete/retry cases, recall missed items after reload, export and reset dialog; confirm existing stored records are preserved.
+- [ ] Transfer actions and reasons, deferred results, first-round persistence; Research & guide links; reduced-motion and manual motion selection.
+- [ ] Actual peer trial, lecture material accuracy check, optional lecturer review and participant approval.
+
+Do not count source-level checks or historical browser checks as new peer evidence. Final demo footage is intentionally deferred.
