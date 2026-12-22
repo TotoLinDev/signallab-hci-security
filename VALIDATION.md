@@ -176,3 +176,26 @@ Do not count source-level checks or historical browser checks as new peer eviden
 GitHub main was updated through PR #1; the seven release files were matched against the development copy by Git blob hash. The first Sky Cobalt Pages deployment completed successfully. On the deployed build, the Chrome desktop home rendered all seven photographs; all six case links were present. The first case revealed both actual fictional addresses and enabled the decision stage. Experiments, Design Lab, Warning Policy, Notebook, Transfer and Research & guide opened. The policy prediction gate disabled Run before selection; the incorrect prediction prompted constructive feedback. At threshold 4, the output was 4/8 warnings and 6 cost points. Pinning 4 and testing 2 produced 6/8 warnings and 2 points, with L3 and P4 changing lanes. The empty notebook exposed three recall questions; Transfer Save was disabled before an action/reason. No sample learning answers were submitted to the user's stored record.
 
 At a Chrome viewport of 390 × 844, switching across the eight main routes produced no document-width overflow or out-of-viewport visible buttons, selects, inputs or regions in the inspected states. The mobile navigation select was widened to accommodate long workspace names. These are selected browser and responsive checks, not full keyboard, physical-device or learner trials. Human checks and the final video remain pending.
+
+
+### Full desktop regression — 22 December 2026 (post-motion update)
+
+Scope: the published desktop simulator at commit `c096d5a`, using an independent browser profile with no existing learner record. The following are software tests, not observations of human learners. Mobile was intentionally excluded from this regression. The source-level commands were run again: `node scripts/check.cjs` and `node scripts/check-sky.cjs` (both PASS).
+
+| Area | Observed result |
+| --- | --- |
+| Home and navigation | Eight main routes reached; six case links; all visible images loaded. Default motion was on with no in-app switch. Optional field desk opened and rendered a WebGL canvas, then closed. |
+| Guided practice | All six cases completed via actual UI controls; both evidence addresses revealed in each case; help, hint, inspection backtracking and confidence selection exercised. Preferred, cautious and risky outcomes produced the expected feedback. |
+| Adaptive difficulty | Two successive preferred decisions exercised the progression rule. Two risky choices in challenging cases produced a hint and an Applied-level recommendation; following it opened case 3. |
+| Design Lab | Minimal, Clear and Actionable buttons reflected the correct selected state and layers; comparison to Minimal, full sender toggle and scenario switching worked. |
+| Warning Policy | Prediction gate, incorrect-prediction explanation, 4 vs 2 pinned comparison, L3/P4 trace and cost adjustment passed. All thresholds 0–10 were independently cross-checked against the eight fixture scores using the desktop UI: warned counts 8, 7, 6, 5, 4, 3, 2, 2, 1, 1, 0; default costs 4, 3, 2, 7, 6, 11, 10, 10, 15, 15, 20. Reset returned to threshold 4 and the prediction gate. |
+| Notebook and recall | Six completed cases; three preferred first decisions out of six (deliberately mixed test choices), one risky result. Correcting the risky result preserved first-attempt statistics. After answering one recall item incorrectly and reloading, that item returned for review; correcting it completed 3/3. Reset cancellation retained progress, and confirmed reset cleared practice, transfer and recall records across reload. |
+| Transfer | Save required both action and reason. First two responses withheld feedback; reload restored case 2 and its saved first response. Three supported action/reason pairs produced 3/3; reload preserved the first round. |
+| Export | Both Notebook and Transfer triggered the local JSON report download. |
+| Research and documentation | Three research links and six project links were rendered; all six project files were confirmed present in the publishing branch. Direct opening of the Markdown file was blocked by the test browser, so end-to-end external destinations and Markdown delivery were not independently verified. |
+| Desktop layouts and keyboard | No document-width overflow or broken visible image elements on the six inspected page layouts at 1024px and 1440px, or on all eight main routes during the 1280px functional run. Keyboard Enter navigation and range-slider arrow/Home controls worked. This is not a full accessibility audit. |
+| Runtime | No warning/error entries were returned by the test browser console. Test records were cleared at the end; the user's separate Chrome profile was not modified. |
+
+**Defect found and corrected:** The account-expiry card showed an incorrectly centered crop of the original six-tile campus image. Re-extracted the upper-left student-ID panel, rebuilt embedded assets and reran both regression scripts successfully. The correction changes the image only; scenario content, scores, interactions, logo and video were left unchanged.
+
+**Still pending:** course-content review, actual peer trials, participant/lecturer review and the final competition video. System reduced-motion handling was retained in source but not independently switched during this desktop browser run.
