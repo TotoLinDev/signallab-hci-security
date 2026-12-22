@@ -11,8 +11,6 @@ a,.text-button{color:var(--accent)}
 .desk-header .navbtn.active{background:#e7edff;color:#3049b6}
 .desk-header [data-view='experiments'].active{background:#eee8fb;color:#6747a8}
 .desk-header [data-view='report'].active{background:#e0f3ed;color:#206d5c}
-.motion-toggle{border-color:#d9dfed;color:#52617e}
-.motion-toggle[aria-pressed='true']{background:#edf1ff;color:#4055a4}
 .btn{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 5px 14px #405ddb16}
 .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
 .outline-btn{background:#fff;border-color:#cdd6e7;color:var(--ink)}
