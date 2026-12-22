@@ -585,6 +585,8 @@ main[data-view="simulation"] .path-step.current{background:#e8f0ff;box-shadow:in
 .routing-summary{border-radius:5px!important}
 @media(min-width:1100px){
  .welcome-hero{height:280px}
+}
+@media(min-width:1000px){
  .policy-layout{grid-template-columns:minmax(315px,.75fr) minmax(0,1.25fr)}
  .policy-layout:has(#policyResults:not([hidden])){grid-template-columns:minmax(0,1fr)}
  .policy-layout:has(#policyResults:not([hidden])) .policy-controls{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:28px;row-gap:4px;align-items:start}
@@ -598,7 +600,7 @@ main[data-view="simulation"] .path-step.current{background:#e8f0ff;box-shadow:in
 @media(min-width:1000px) and (max-width:1099px){
  .welcome-hero{min-height:260px}
 }
-@media(max-width:1099px){
+@media(max-width:999px){
  #policyResults:not([hidden]){display:grid;gap:12px}
 }
 @media(max-width:700px){
@@ -608,4 +610,9 @@ main[data-view="simulation"] .path-step.current{background:#e8f0ff;box-shadow:in
  .case-files .case-grid .case-file,.case-files .case-grid .case-file:nth-child(n){min-height:120px;grid-template-columns:37% minmax(0,1fr)}
  .policy-controls,.policy-ready,.policy-board,.policy-trace,.policy-overview{padding:15px!important}
  .field-desk .hero-scene{height:240px}
+}
+
+/* Keep both experiment entry previews aligned; the older routing stage has its own height. */
+@media(min-width:1000px){
+ .experiment-grid .experiment-card>.experiment-art{height:200px!important;min-height:200px!important;max-height:200px!important;flex:0 0 200px!important}
 }
