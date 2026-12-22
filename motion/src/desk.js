@@ -53,7 +53,7 @@ export function createDesk(host, { reduced = false, onNavigate } = {}) {
   const hinge=new THREE.Group();hinge.position.set(0,.05,-.92);hinge.rotation.x=-.12;laptop.add(hinge);
   box(3,1.92,.14,m.forest,hinge,0,1.03,0,.06);
   const screenCanvas=document.createElement('canvas');screenCanvas.width=768;screenCanvas.height=460;const ctx=screenCanvas.getContext('2d');
-  ctx.fillStyle='#f7f9ff';ctx.fillRect(0,0,768,460);ctx.fillStyle='#344c85';ctx.fillRect(0,0,768,75);ctx.font='bold 24px sans-serif';ctx.fillStyle='#edf2ff';ctx.fillText('SignalLab / Campus inbox',30,47);
+  ctx.fillStyle='#f7f9ff';ctx.fillRect(0,0,768,460);ctx.fillStyle='#344c85';ctx.fillRect(0,0,768,75);ctx.font='bold 24px sans-serif';ctx.fillStyle='#edf2ff';ctx.fillText('InboxLens / Campus inbox',30,47);
   ctx.fillStyle='#e7edfc';ctx.fillRect(20,96,150,340);ctx.font='17px sans-serif';ctx.fillStyle='#53678f';['Inbox','Case files','Evidence','Notebook'].forEach((s,i)=>ctx.fillText(s,37,140+i*49));
   ctx.fillStyle='#263b68';ctx.font='bold 26px sans-serif';ctx.fillText('A message worth a closer look.',195,139);ctx.font='18px sans-serif';ctx.fillStyle='#64718b';ctx.fillText('Campus notifications',195,176);ctx.fillStyle='#e2e8f7';[0,1,2].forEach(i=>ctx.fillRect(195,205+i*35,480-i*48,13));ctx.fillStyle='#c6e7e4';ctx.fillRect(195,335,198,47);ctx.fillStyle='#205c64';ctx.fillText('Inspect the evidence',211,366);
   const screenTexture=new THREE.CanvasTexture(screenCanvas);screenTexture.colorSpace=THREE.SRGBColorSpace;textures.add(screenTexture);const screenMat=new THREE.MeshBasicMaterial({map:screenTexture});materials.add(screenMat);

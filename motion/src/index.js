@@ -75,7 +75,7 @@ function mount({view='home'}={}){
     else if(action?.kind==='next')revealPanel(root.querySelector(view==='transfer'?'.transfer-layout, .metrics':'.case-mail, .intro'));
    }
   },root);
-  const host=find('#deskScene');if(host){try{disposeDesk=createDesk(host,{reduced:reduced(),onNavigate:route=>{if(route==='practice')find('.home-next, .hero-start')?.click();else document.querySelector(`[data-view="${route==='report'?'report':'experiments'}"]`)?.click()}})}catch(e){host.dataset.scene='fallback';host.querySelector('canvas')?.remove();console.warn('SignalLab: static illustration retained.',e.message)}}
+  const host=find('#deskScene');if(host){try{disposeDesk=createDesk(host,{reduced:reduced(),onNavigate:route=>{if(route==='practice')find('.home-next, .hero-start')?.click();else document.querySelector(`[data-view="${route==='report'?'report':'experiments'}"]`)?.click()}})}catch(e){host.dataset.scene='fallback';host.querySelector('canvas')?.remove();console.warn('InboxLens: static illustration retained.',e.message)}}
  });
 }
 function capture(event){const button=event.target.closest('button');if(!button||button.disabled)return;
