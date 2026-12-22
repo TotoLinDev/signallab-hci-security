@@ -5,7 +5,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!im
 .app::before,.app::after{display:none}
 .desk-header{min-height:68px;margin:0;background:#f9fbff!important;box-shadow:0 1px 0 #d7e2f1;border-color:var(--line);padding:10px clamp(18px,3vw,48px);gap:30px}
 .desk-header .brandname{font-family:inherit;color:#12213d;font-size:1.35rem;font-weight:800;letter-spacing:-.04em}
-.desk-header img.brandmark{background:#2457ec;border-radius:9px;filter:none}
+.desk-header img.brandmark{background:transparent;border-radius:0;filter:none}
 .desk-header .navbtn,.desk-header nav .navbtn{font-family:inherit;border-radius:7px;color:#21324f;padding:9px 17px;font-size:.92rem;font-weight:650;box-shadow:none}
 .desk-header nav .navbtn.active,.desk-header [data-view='experiments'].active,.desk-header [data-view='report'].active,.app:has(main[data-view="research"]) .header-guide{background:#dce8ff!important;color:#2258ee!important;box-shadow:none}
 .desk-header nav .navbtn:is(:hover,:focus-visible),.desk-header .header-guide:hover{background:#e5eeff;color:#2152e5}
