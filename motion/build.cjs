@@ -9,7 +9,7 @@ const threeLicense=fs.readFileSync(path.join(__dirname,'node_modules/three/LICEN
 const script=('/* Three.js license\n'+threeLicense+'\n*/\n'+result.outputFiles[0].text)
   .replace(/[ \t]+$/gm,'').replace(/^ +(?=\t)/gm,'')
   .replace(/<\/script/gi,'<\\/script');
-const css=['motion.css','palette.css','exhibition.css','canvas.css'].map(name=>fs.readFileSync(path.join(__dirname,'src',name),'utf8')).join('\n');
+const css=['motion.css','palette.css','exhibition.css','canvas.css','transitions.css'].map(name=>fs.readFileSync(path.join(__dirname,'src',name),'utf8')).join('\n');
 const file=path.join(root,'dist/index.html');let html=fs.readFileSync(file,'utf8');
 const block='<!-- signallab-motion:start -->\n<style>'+css+'</style>\n<script data-motion-bundle>\n'+script+'\n</script>\n<!-- signallab-motion:end -->';
 if(html.includes('<!-- signallab-motion:start -->'))html=html.replace(/<!-- signallab-motion:start -->[\s\S]*?<!-- signallab-motion:end -->/,()=>block);
