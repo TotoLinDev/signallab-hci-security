@@ -1,0 +1,244 @@
+/* Colours for text on the page background are separate from those on reading panels. */
+:root {
+  --canvas-base: #091a29;
+  --canvas-panel: #102d3b;
+  --canvas-ink: #eaf5f9;
+  --canvas-muted: #a8c0cc;
+  --canvas-mint: #83e5cd;
+  --reading-paper: #f2f6fa;
+  --canvas-line: #365563;
+}
+body {background:var(--canvas-base)}
+.app {
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  background-color:var(--canvas-base);
+  background-image:
+    linear-gradient(#8ebabf0d 1px,transparent 1px),
+    linear-gradient(90deg,#8ebabf0d 1px,transparent 1px),
+    radial-gradient(ellipse 75% 670px at 0 95px,#16515b99,transparent),
+    radial-gradient(ellipse 70% 570px at 100% 94%,#10626769,transparent),
+    linear-gradient(155deg,#0c1c30,var(--canvas-base) 56%,#0c2532);
+  background-size:48px 48px,48px 48px,auto,auto,auto;
+}
+/* Two etched traces in each outer margin, drawn beneath the workspaces. */
+.app::before,.app::after {
+  --trace:#69c6bf48;
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:5rem;
+  bottom:0;
+  width:clamp(12px,3.4vw,56px);
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 28% 0,var(--trace) 2px,transparent 3px) 0 46px / 100% 288px repeat-y,
+    linear-gradient(var(--trace),var(--trace)) 28% 46px / 1px 120px no-repeat,
+    linear-gradient(45deg,transparent 48%,var(--trace) 50%,transparent 52%) 28% 166px / 14px 14px no-repeat,
+    linear-gradient(var(--trace),var(--trace)) calc(28% + 14px) 180px / 1px calc(100% - 220px) no-repeat,
+    repeating-linear-gradient(0deg,transparent 0 13px,#74bac347 13px 14px) left / 5px 100% no-repeat;
+}
+.app::before {left:0}
+.app::after {right:0;transform:rotate(180deg)}
+.desk-header {
+  max-width:none;
+  background:#0c2130;
+  color:var(--canvas-ink);
+  border-bottom:1px solid var(--canvas-line);
+}
+@media(min-width:1600px){
+  .desk-header {padding-inline:calc((100% - 1600px)/2 + 64px)}
+}
+.desk-header .brandname {color:var(--canvas-ink)}
+.desk-header .navbtn,.desk-header .header-guide {color:var(--canvas-muted);min-height:44px}
+.desk-header .header-guide {min-width:44px;justify-content:center}
+.desk-header nav {border-color:var(--canvas-line)}
+.desk-header nav .navbtn:is(:hover,:focus-visible),.desk-header .header-guide:hover {color:var(--canvas-ink);background:#1b3e4b}
+.desk-header nav .navbtn.active, .app:has(main[data-view="research"]) .header-guide {
+  background:#163e49;color:var(--canvas-mint);box-shadow:inset 0 -2px var(--canvas-mint);
+}
+.desk-header :focus-visible, main>.intro :focus-visible,.notebook-tools :focus-visible {
+  outline:3px solid var(--canvas-mint);outline-offset:3px;
+}
+main>.intro {border-color:var(--canvas-line)}
+main>.intro h1 {color:var(--canvas-ink)}
+main>.intro p {color:var(--canvas-muted)}
+main>.intro .outline-btn,.notebook-tools .outline-btn {
+  color:var(--canvas-ink);background:var(--canvas-panel);border:1px solid #60868e;
+}
+main>.intro .outline-btn:hover,.notebook-tools .outline-btn:hover {border-color:var(--canvas-mint);background:#1c404e}
+.notebook-tools .text-button {color:var(--canvas-muted);min-height:44px}
+.notebook-tools .text-button:hover {color:var(--canvas-ink)}
+.completion-panel {background:var(--reading-paper);border-color:#537280}
+.completion-group:not(.is-completed) {background:var(--reading-paper)}
+.experiment-grid .experiment-card {
+  background:var(--reading-paper);border:1px solid #bdd1db;border-radius:12px;
+  box-shadow:0 4px 0 #05131bb3;
+}
+.experiment-card .experiment-art {border-radius:11px 11px 0 0}
+.experiment-grid .experiment-card>div:last-child {padding:20px clamp(16px,2vw,32px) 24px}
+.experiment-grid .experiment-card .card-kicker {font-size:.8rem!important}
+.experiment-grid .experiment-card h2 {color:#172e40}
+.experiment-grid .experiment-card p {color:#455b70}
+main[data-view="experiments"] .bench-note {background:var(--canvas-panel);color:var(--canvas-muted);border:1px solid var(--canvas-line);padding:14px 20px;border-radius:8px;font-size:.85rem}
+main[data-view="experiments"] .bench-note p {color:inherit}
+.experiment-grid .experiment-card:focus-visible {outline:3px solid var(--canvas-mint);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  .experiment-grid .experiment-card:hover {border-color:var(--canvas-mint);box-shadow:0 0 0 1px var(--canvas-mint),0 6px 20px #05262e66}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .experiment-grid .experiment-card {transition:border-color .2s,box-shadow .2s}
+}
+@media(max-width:680px){
+  .app::before,.app::after {width:8px;opacity:.45}
+  .desk-header nav .navbtn {font-size:.8rem}
+}
+/* Practice catalogue and the link into the experiments workspace. */
+.case-files .files-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px 24px;
+  margin:0 0 24px;
+  padding-top:20px;
+  border-color:#42616d;
+}
+.case-files .files-heading h2,.next-discovery h2 {color:var(--canvas-ink)}
+.case-files .collection-copy,.next-discovery p {color:var(--canvas-muted);font-size:1rem}
+.case-files .progress-pill {color:var(--canvas-ink);margin:0;font-size:.85rem}
+.case-meter i {background:#526f7d}
+.case-meter .lit {background:var(--canvas-mint)}
+.case-files .case-grid {gap:24px}
+.case-files .case-grid .case-file {
+  grid-template-columns:clamp(112px,10.8vw,170px) minmax(0,1fr);
+  gap:clamp(14px,1.6vw,24px);
+  min-width:0;
+  padding:clamp(14px,1.4vw,22px);
+  border:1px solid #d5e2e9;
+  border-radius:10px;
+  background:var(--reading-paper);
+  color:#18283d;
+  box-shadow:0 3px 0 #06142180,0 7px 16px #040e171c;
+}
+.case-files .file-content {min-width:0}
+.case-files .case-file .file-content h3 {color:#18283d;overflow-wrap:anywhere}
+.case-files .case-file .file-tab {
+  flex-wrap:wrap;
+  gap:0 .55rem;
+  color:#405768;
+  font-size:.8rem;
+}
+.case-files .case-file .file-tab span {color:#405768}
+.case-files .case-file.file-complete .file-tab span {color:#136355}
+.case-files .case-file .file-bottom {color:#125e6b;font-size:.85rem}
+.case-files .case-file .file-bottom .icon {color:inherit}
+.case-files .case-grid .case-file:focus-visible {
+  outline:3px solid var(--canvas-mint);
+  outline-offset:3px;
+}
+@media (hover:hover) and (pointer:fine) {
+  .case-files .case-grid .case-file:hover {
+    border-color:var(--canvas-mint);
+    box-shadow:0 0 0 2px #83e5cd60,0 6px 14px #06142166;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .case-files .case-grid .case-file {transition:none}
+}
+.next-discovery {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:clamp(20px,2.6vw,40px);
+  border:1px solid #466a76;
+  border-radius:10px;
+  background:radial-gradient(ellipse at 95% 100%,#225452 0%,transparent 62%),var(--canvas-panel);
+}
+.next-discovery .outline-btn {
+  min-height:44px;
+  margin:0;
+  color:#112e36;
+  background:var(--canvas-mint);
+  border-color:var(--canvas-mint);
+}
+.next-discovery .outline-btn:is(:hover,:focus-visible) {background:#b5f7e7}
+.bottom-note {color:var(--canvas-muted);font-size:.8rem}
+.bottom-note .text-button {color:var(--canvas-mint);min-height:44px;font-size:.8rem}
+.bottom-note .text-button:focus-visible,.next-discovery .outline-btn:focus-visible {
+  outline:3px solid var(--canvas-ink);
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  .case-files .files-heading {align-items:flex-start}
+  .case-files .files-heading .progress-pill {justify-items:start}
+  .case-files .case-grid .case-file {grid-template-columns:clamp(76px,25vw,145px) minmax(0,1fr)}
+  .next-discovery,.bottom-note {align-items:flex-start}
+}
+
+/* Keep investigation surfaces readable and put their surrounding navigation on the canvas. */
+main:is([data-view="simulation"], [data-view="design"], [data-view="policy"], [data-view="transfer"], [data-view="research"])
+ :is(.case-mail, .lab-preview, .desk-options, .decision, .design-controls, .policy-controls, .policy-ready, .policy-trace, .policy-board, .source-card, .objectives, .card-pad, .metric) {
+ background-color:#f2f6fa;
+ color:#18283d;
+ border-color:#b7cbd3;
+}
+main[data-view="simulation"] :is(.case-toolbar, .practice-bottom, .practice-layout>.side-stack>.stage-note),
+main[data-view="design"] .side-stack>.small.muted,
+main[data-view="policy"] .policy-footnote {
+ color:var(--canvas-muted);
+}
+main[data-view="simulation"] :is(.case-toolbar, .practice-bottom) .text-button,
+main[data-view="simulation"] .practice-bottom .case-picker>summary {
+ color:var(--canvas-mint);
+}
+main[data-view="simulation"] .practice-bottom {border-color:#3c5867}
+main[data-view="simulation"] .practice-bottom>.muted {color:var(--canvas-muted)}
+main[data-view="simulation"] .stage-heading h2 {color:var(--canvas-ink)}
+main[data-view="simulation"] .stage-heading :is(p, .section-index) {color:var(--canvas-muted)}
+main[data-view="simulation"] .path-step:not(.current) {color:var(--canvas-muted)}
+main[data-view="simulation"] .path-step:not(.current) span {border-color:#688494}
+main[data-view="simulation"] .path-step.current {background:#203e4d;border-color:#527b80;color:var(--canvas-ink)}
+main[data-view="simulation"] .path-step.current span {background:var(--canvas-mint);color:#102d3b;border-color:transparent}
+main:is([data-view="design"], [data-view="policy"]) .experiment-tabs>button {
+ color:var(--canvas-muted);
+ border-color:#557383;
+ min-height:44px;
+}
+main:is([data-view="design"], [data-view="policy"]) .experiment-tabs>button.selected {
+ color:#102d3b;background:var(--canvas-mint);border-color:transparent;
+}
+main:is([data-view="design"], [data-view="policy"]) .experiment-tabs>button:not(.selected):is(:hover,:focus-visible) {
+ background:#173644;color:var(--canvas-ink);
+}
+main[data-view="simulation"] .case-picker>div {color:var(--ink)}
+main[data-view="policy"] .policy-reflection .policy-limit-note {color:#504661}
+main:is([data-view="simulation"], [data-view="design"]) .mail-window .sim-stamp {color:#506176}
+
+main:is([data-view="simulation"], [data-view="design"]) :is(.card-kicker, .sender-avatar, .mail-instruction, .inspect-btn, .evidence-empty, .email-link, .case-toolbar, .case-picker summary, .path-step, .path-step span, .profile-btn b, .toggle-line, .bottom-note),
+main[data-view="policy"] :is(.policy-result-intro, .policy-range-labels, .policy-pin-tip, .policy-id, .policy-cost .mono, .policy-equation, .policy-footnote, .policy-predict>p, .policy-detail .policy-cue-trace li, .policy-metric small, .policy-reflection details p, .policy-reflection summary, .policy-reflection .policy-limit-note, .rail-distribution, .mentor-title, .pill),
+main[data-view="transfer"] :is(.notice, .scenario-counter, .pill, .evidence>b, .evidence>.mono, .field-label, .transfer-guide li, .metric span, .metric small),
+main[data-view="research"] :is(.source-num, .source-use, .source-use b, .source-card a) {
+ font-size:.8rem;
+}
+main:is([data-view="simulation"], [data-view="design"]) .mail-window :is(.mail-date, .sim-stamp),
+main:is([data-view="simulation"], [data-view="design"], [data-view="policy"]) .card-kicker,
+main[data-view="transfer"] .eyebrow {font-size:.8rem!important}
+main[data-view="transfer"] .transfer-result p,
+main[data-view="research"] :is(.source-card>p, .objectives>ol, .objectives li, .method-grid p),
+main[data-view="design"] .email-text {font-size:1rem}
+
+main:is([data-view="simulation"], [data-view="design"], [data-view="policy"], [data-view="transfer"], [data-view="research"])
+ :is(button, select, summary, .source-card>a, .compare-control, .switch) {min-height:44px}
+main[data-view="research"] .source-card>a {display:inline-flex;align-items:center}
+main[data-view="design"] .compare-control {display:inline-flex;align-items:center}
+main:is([data-view="simulation"], [data-view="design"]) .switch {display:inline-grid;align-content:center}
+main:is([data-view="simulation"], [data-view="design"]) .switch>span {height:24px;top:50%;transform:translateY(-50%)}
+
+@media(max-width:680px){
+ main[data-view="simulation"] .learning-path .path-step {justify-content:center;padding-inline:2px;gap:3px}
+ main[data-view="simulation"] .practice-bottom {flex-wrap:wrap}
+ main[data-view="simulation"] .case-picker>div {width:min(310px,calc(100vw - 32px))}
+}
