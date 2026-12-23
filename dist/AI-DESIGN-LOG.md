@@ -1,4 +1,4 @@
-# SignalLab — Generative AI Design and Verification Log
+# InboxLens — Generative AI Design and Verification Log
 
 This is a concise account of work in the originating Codex conversation. It is not a verbatim prompt transcript. Preserve the conversation or add a suitable excerpt if the organiser requests prompt evidence.
 

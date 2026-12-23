@@ -1,4 +1,4 @@
-# SignalLab · Sky Cobalt UI update
+# InboxLens · Sky Cobalt UI update
 
 An interactive **Cybersecurity × Human–Computer Interaction** learning simulator for the FTSM Interactive Learning Simulator Challenge.
 
@@ -20,7 +20,7 @@ python3 -m http.server 8000 --directory dist
 
 Then open [the local simulator](http://localhost:8000). Keep the companion Markdown documents in `dist` so the app's documentation downloads remain available.
 
-For GitHub Pages, publish the **contents of `dist`** as the site artifact. The hosted site should have `index.html` at its URL root. The development repository is [TotoLinDev/signallab-hci-security](https://github.com/TotoLinDev/signallab-hci-security). GitHub Pages publishing is configured from the `gh-pages` branch: [Open SignalLab](https://totolindev.github.io/signallab-hci-security/).
+For GitHub Pages, publish the **contents of `dist`** as the site artifact. The hosted site should have `index.html` at its URL root. The development repository is [TotoLinDev/signallab-hci-security](https://github.com/TotoLinDev/signallab-hci-security). GitHub Pages publishing is configured from the `gh-pages` branch: [Open InboxLens](https://totolindev.github.io/signallab-hci-security/).
 
 ## Explore the simulator
 
@@ -99,7 +99,7 @@ The app's **Research & guide** workspace provides direct downloads of the suppor
 | Participant name / matric number | TO BE COMPLETED |
 | Official course code and title | TK2233 Cybersecurity; lecture-specific coverage to be confirmed |
 | GitHub repository | [Development repository](https://github.com/TotoLinDev/signallab-hci-security); public repository |
-| GitHub Pages link | [Open SignalLab](https://totolindev.github.io/signallab-hci-security/) |
+| GitHub Pages link | [Open InboxLens](https://totolindev.github.io/signallab-hci-security/) |
 | Actual 2–3 minute demo video | Previous demo available; final Sky Cobalt demonstration deferred |
 | Peer trial findings | Record actual results in `dist/VALIDATION.md` |
 | Lecturer concept review | PENDING — encouraged by the teaching kit |

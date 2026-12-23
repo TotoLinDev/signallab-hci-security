@@ -1,4 +1,4 @@
-# SignalLab — Validation and Human Review Record
+# InboxLens — Validation and Human Review Record
 
 **Version reviewed:** SignalLab v2 development build; see the Git commit containing this record  
 **Review date:** 4 November 2026  
