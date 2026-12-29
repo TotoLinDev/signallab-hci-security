@@ -115,3 +115,7 @@ Claude was asked to tidy the README files, this log and the product name. It sho
 ## Answer-option review — 29 December 2026
 
 Claude reviewed the questions and found that in all 3 recall questions, all 3 transfer reasons and the policy prediction, the correct option was also the longest, so a learner could guess it without understanding. The team asked for a fix. Claude rewrote the options to similar length and more plausible wrong choices. Correct answers, explanations, scoring and message evidence are unchanged.
+
+## Interface trim — 29 December 2026
+
+The team asked for fewer helper labels and explanations, with the layout showing hierarchy instead. Claude removed repeated instructions and small labels, grouped the six practice emails into three difficulty columns, laid the transfer check out as message and questions side by side on wide screens (one column on phones), aligned the two columns of the practice page and showed the adaptive difficulty rule as a count out of 2. Answer explanations, evidence, model limits and fictional-data notices remain.
