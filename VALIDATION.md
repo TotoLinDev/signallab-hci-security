@@ -1,6 +1,6 @@
 # InboxLens — Validation and Human Review Record
 
-**Version reviewed:** SignalLab v2 development build; see the Git commit containing this record  
+**Version reviewed:** InboxLens v2 development build; see the Git commit containing this record  
 **Review date:** 4 November 2026  
 **Software reviewer:** Codex-assisted checks; human reviewers remain pending
 
@@ -131,7 +131,7 @@ Do not describe a tiny convenience sample as proof of effectiveness. Reusing the
 ## 4. Submission readiness
 
 - [ ] Participant/course details are accurate.
-- [ ] Group entry arrangement is confirmed if needed; published rule says one entry per student.
+- [x] Registered; entering as a team of three (confirmed by the team, 29 December 2026).
 - [x] Public repository and working GitHub Pages links are in README.md.
 - [ ] Final 2–3 minute video shows the actual final build.
 - [ ] References, AI contribution and limitations are documented honestly.
