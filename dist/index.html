@@ -6633,18 +6633,42 @@ main .transfer-layout{grid-template-columns:minmax(0,1fr)!important}
  main .transfer-layout #transferForm fieldset:first-of-type{margin-top:0}
 }
 @media(min-width:1100px){
- main[data-view="simulation"] .practice-layout{align-items:stretch!important}
- main[data-view="simulation"] .practice-layout>.side-stack{display:flex!important;flex-direction:column;position:static!important}
- main[data-view="simulation"] .case-mail{display:flex!important;flex-direction:column}
- main[data-view="simulation"] .case-mail>.mail-window{flex:1 0 auto;margin-bottom:20px!important}
- main[data-view="simulation"] .side-stack>.evidence-desk{flex:1 0 auto;display:flex;flex-direction:column}
- main[data-view="simulation"] .side-stack>.evidence-desk .inspectors{flex:1 0 auto;align-items:stretch}
- main[data-view="simulation"] .side-stack>.evidence-desk .inspect-btn{flex-direction:column;justify-content:center;gap:12px;font-size:.95rem}
- main[data-view="simulation"] .side-stack>.evidence-desk .inspect-btn .icon{width:34px;height:34px}
- main[data-view="simulation"] .case-mail .scenario-head{padding:20px 24px 16px!important;margin:0!important;min-height:0!important;align-items:center}
- main[data-view="simulation"] .case-mail .scenario-head h1{margin:0 0 6px!important}
- main[data-view="simulation"] .case-mail .scenario-head>:last-child:not(.scenario-copy){width:128px!important;height:96px!important;min-height:0!important;flex:0 0 128px!important}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open])){align-items:stretch!important}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open]))>.side-stack{display:flex!important;flex-direction:column;position:static!important}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open])) .case-mail{display:flex!important;flex-direction:column}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open])) .case-mail>.mail-window{flex:1 0 auto;margin-bottom:20px!important}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open])) .side-stack>.evidence-desk{flex:1 0 auto;display:flex;flex-direction:column}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open])) .side-stack>.evidence-desk .inspectors{flex:1 0 auto;align-items:stretch}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open])) .side-stack>.evidence-desk .inspect-btn{flex-direction:column;justify-content:center;gap:12px;font-size:.95rem}
+ main[data-view="simulation"] .practice-layout:has(#readyDecision):not(:has(.side-stack details[open])) .side-stack>.evidence-desk .inspect-btn .icon{width:34px;height:34px}
 }
+main[data-view="simulation"] .case-mail .scenario-head{display:flex!important;flex-direction:row;align-items:center;gap:16px!important;padding:20px 24px 16px!important;margin:0!important;min-height:0!important}
+main[data-view="simulation"] .case-mail .scenario-copy{display:block!important;flex:1 1 0;min-width:0}
+main[data-view="simulation"] .case-mail .scenario-head h1{margin:0 0 6px!important}
+main[data-view="simulation"] .case-mail .scenario-head>:last-child:not(.scenario-copy){width:clamp(76px,10vw,128px)!important;height:auto!important;aspect-ratio:4/3;min-height:0!important;flex:0 0 auto!important;max-width:none!important}
+@media(max-width:600px){main[data-view="simulation"] .case-mail .scenario-head{padding:14px 12px 12px!important;gap:12px!important}}
+@media(min-width:1000px){
+ main[data-view="simulation"] .practice-layout:not(:has(#readyDecision):not(:has(.side-stack details[open]))){align-items:start!important}
+ main[data-view="simulation"] .practice-layout:not(:has(#readyDecision):not(:has(.side-stack details[open])))>.case-mail{position:sticky!important;top:var(--mail-top,88px)!important}
+}
+main[data-view="simulation"] .feedback{scroll-margin-top:88px}
+main[data-view="simulation"] .evidence .clue-source-btn{display:flex;width:max-content;margin-top:8px}
+main[data-view="simulation"] .evidence>.mono{display:block;overflow-wrap:anywhere}
+main[data-view="simulation"] .case-toolbar,main[data-view="simulation"] .case-toolbar *{font-family:inherit!important}
+@media(max-width:999px){
+ main[data-view="design"] .design-layout>.side-stack{display:contents}
+ main[data-view="design"] .design-layout .design-controls{order:-1}
+}
+main .policy-secondary>#policyRandom{width:100%}
+main .policy-tools{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+main .policy-tools button{width:100%;justify-content:center}
+main[data-view="research"] .source-card{display:flex;flex-direction:column}
+main[data-view="research"] .source-card>a{align-self:flex-start}
+main[data-view="research"] .source-use{margin-top:auto!important}
+main[data-view="research"] .research-validation h2{font-size:1.15rem!important}
+@media(min-width:1000px){main .policy-layout:has(#policyResults:not([hidden])) .policy-controls>.policy-primary{position:sticky;top:88px}}
+@media(max-width:999px){main[data-view="simulation"] .case-mail .scenario-head{padding:16px 14px 12px!important}main[data-view="simulation"] .case-mail .scenario-head h1{font-size:1.3rem!important}}
+main .notebook-metrics span,main .notebook-status,main .feedback b,main .policy-rule b,main .policy-rule code,main .policy-rule code *,main .desk-options small,main .notebook-metrics small{font-size:.75rem!important}
 main .policy-ready .policy-predict{border-top:0!important;padding-top:0!important;margin-top:0!important}
 main .routing-summary:empty{display:none!important}
 main[data-view="report"] .completion-summary{padding:30px 36px!important}
@@ -6927,8 +6951,10 @@ function answer(action){if(currentAnswer||!Object.hasOwn(actions,action))return;
   const feedback=main.querySelector('.feedback');
   feedback.tabIndex=-1;
   feedback.focus({preventScroll:true});
-  feedback.scrollIntoView({behavior:(window.SignalMotion?.reduced()??matchMedia('(prefers-reduced-motion: reduce)').matches)?'instant':'smooth',block:'nearest'});
+  feedback.scrollIntoView({behavior:(window.SignalMotion?.reduced()??matchMedia('(prefers-reduced-motion: reduce)').matches)?'instant':'smooth',block:'start'});
 }
+function keepMailInView(){const m=document.querySelector('.practice-layout>.case-mail');if(m?.style?.setProperty)m.style.setProperty('--mail-top',Math.min(88,window.innerHeight-m.offsetHeight-16)+'px')}
+if(window.ResizeObserver){const ro=new ResizeObserver(keepMailInView);new MutationObserver(()=>{const m=document.querySelector('.practice-layout>.case-mail');if(m){ro.observe(m);keepMailInView()}}).observe(document.querySelector('main'),{childList:true});addEventListener('resize',keepMailInView)}
 function bindCommon(){hydrateIcons(main);main.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{data.profile=b.dataset.profile;persist();render()});const toggle=main.querySelector('#inlineToggle');if(toggle)toggle.onchange=e=>{data.inline=e.target.checked;persist();render()};main.querySelectorAll('[data-inspect]').forEach(b=>b.onclick=()=>{inspected[b.dataset.inspect]=!inspected[b.dataset.inspect];if(view==='simulation'&&inspected[b.dataset.inspect])everInspected[b.dataset.inspect]=true;
     render();
     if(view==='simulation'&&currentAnswer&&inspected[b.dataset.inspect]){const d=main.querySelector('#reviewEvidence');if(d)d.open=true;}

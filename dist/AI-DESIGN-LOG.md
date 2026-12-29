@@ -119,3 +119,7 @@ Claude reviewed the questions and found that in all 3 recall questions, all 3 tr
 ## Interface trim — 29 December 2026
 
 The team asked for fewer helper labels and explanations, with the layout showing hierarchy instead. Claude removed repeated instructions and small labels, grouped the six practice emails into three difficulty columns, laid the transfer check out as message and questions side by side on wide screens (one column on phones), aligned the two columns of the practice page and showed the adaptive difficulty rule as a count out of 2. Answer explanations, evidence, model limits and fictional-data notices remain. After the team reported that the notebook page looked crowded, Claude widened its spacing and replaced the divider between the two case lists with space.
+
+## Layout audit — 29 December 2026
+
+Claude checked every page and state at 390, 768, 1147 and 1440 px wide. Fixed: the verdict scrolling out of view after an answer; a large empty area under the email while deciding; a squeezed scenario title on tablet; the scenario chooser sitting below the email on narrow Design Lab screens; a wrapping link address; uneven policy buttons and source cards; very small labels. Automated checks passed. Not tested on a physical phone.
