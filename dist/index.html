@@ -6647,6 +6647,24 @@ main .transfer-layout{grid-template-columns:minmax(0,1fr)!important}
 }
 main .policy-ready .policy-predict{border-top:0!important;padding-top:0!important;margin-top:0!important}
 main .routing-summary:empty{display:none!important}
+main[data-view="report"] .completion-summary{padding:30px 36px!important}
+main[data-view="report"] .completion-groups{column-gap:64px!important;row-gap:36px!important;padding:32px 36px 16px!important}
+main[data-view="report"] .completion-group{border:0!important}
+main[data-view="report"] .completion-group h2{margin-bottom:14px!important}
+main[data-view="report"] .notebook-case{gap:16px!important;padding:18px 4px!important;min-height:76px!important}
+main[data-view="report"] .notebook-case-label small{display:block;margin-top:5px}
+main[data-view="report"] .notebook-row-actions{padding:16px 36px 30px!important}
+main[data-view="report"] .notebook-transfer,main[data-view="report"] .notebook-detail,main[data-view="report"] .recall-panel{margin:28px 0!important;padding:30px 36px!important}
+main[data-view="report"] .notebook-metrics{gap:16px!important;margin:20px 0!important}
+main[data-view="report"] .recall-question{padding:26px 0!important}
+main[data-view="report"] .recall-question h3{margin-bottom:16px!important}
+main[data-view="report"] .recall-options{gap:14px!important}
+@media(max-width:700px){
+ main[data-view="report"] .completion-summary{padding:20px!important}
+ main[data-view="report"] .completion-groups{padding:24px 18px 8px!important}
+ main[data-view="report"] .notebook-row-actions{padding:14px 18px 22px!important}
+ main[data-view="report"] .notebook-transfer,main[data-view="report"] .notebook-detail,main[data-view="report"] .recall-panel{margin:20px 0!important;padding:22px 18px!important}
+}
 @media(max-width:999px){main .case-grid{grid-template-columns:minmax(0,1fr)!important}.case-level{grid-template-columns:repeat(2,minmax(0,1fr))}.level-name{grid-column:1/-1}}
 @media(max-width:600px){.case-level{grid-template-columns:minmax(0,1fr)}}
 </style>
