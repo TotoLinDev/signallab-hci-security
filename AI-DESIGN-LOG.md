@@ -111,3 +111,7 @@ The participant requested the installed **transitions-dev** skill. Selected Tran
 ## Documentation tidy-up — 29 December 2026
 
 Claude was asked to tidy the README files, this log and the product name. It shortened both READMEs, added the prompt examples above from repository records and replaced the earlier working name in documents. The simulator code and teaching content were not changed.
+
+## Answer-option review — 29 December 2026
+
+Claude reviewed the questions and found that in all 3 recall questions, all 3 transfer reasons and the policy prediction, the correct option was also the longest, so a learner could guess it without understanding. The team asked for a fix. Claude rewrote the options to similar length and more plausible wrong choices. Correct answers, explanations, scoring and message evidence are unchanged.
