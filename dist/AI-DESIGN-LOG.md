@@ -9,6 +9,24 @@ This is a concise account of work in the originating Codex conversation. It is n
 - **Scopus AI / NotebookLM:** used on 5 November 2026 through UKM Library and the student’s research notebook; see the research follow-up below. The initial prototype predates this step.
 - **Human course validation:** pending. AI review cannot stand in for a classmate or lecturer.
 
+## Prompt examples
+
+These are copied from records kept in this repository.
+
+**Literature search (Scopus AI, 5 November 2026).** The full question and the screening of its answers are in the research follow-up below.
+
+**Image generation (8 November 2026).** Shared prompt for cases 03 and 06:
+
+> Use case: stylized-concept. Asset: premium editorial 3D illustration for a university cybersecurity learning exhibition. Cinematic still life of beautifully crafted real objects, sophisticated product photography, crisp sculpted edges, satin metal, translucent glass and textured paper. Mature design studio aesthetic, NOT cute clay, NOT toy-like, NOT cartoon. One striking large cohesive object composition on a seamless richly colored studio backdrop and floor, subtle matching grounded shadow, directional softbox lighting with a thin rim light. Landscape composition, complete objects comfortably inside frame, generous 10% margin. No people, no faces, no typography, no readable letters, no watermarks, no warning symbols, no locks or shields, no verdict or danger cues. Subject:
+
+Subject added for case 06:
+
+> Cobalt blue and periwinkle studio setting. A large three-dimensional frosted glass web browser panel with a clearly separated empty address bar. A sculptural magnifying glass with chrome rim enlarges a small part of the address bar; a small glass globe with longitude latitude lines rests beside it. Browser panel and address bar are dominant, recognizable symbols of a web domain. No URL or text.
+
+The [full prompt set](https://github.com/TotoLinDev/signallab-hci-security/blob/main/motion/assets/exhibition/README.md) is in the repository. Later versions replaced these illustrations; see the [current photo record](https://github.com/TotoLinDev/signallab-hci-security/tree/main/ui/photos).
+
+**Simulator building.** The staged instructions (foundation, predict first, avatar, repetition, difficulty levels) are summarised in [Teacher steps](TEACHER-STEPS.md). They are summaries, not word-for-word prompts.
+
 ## Iteration record
 
 | Stage | User intent / working instruction (paraphrase) | AI contribution | Critique or verification decision |
@@ -36,15 +54,12 @@ This is a concise account of work in the originating Codex conversation. It is n
 4. **Familiarity changes performance.** First runs and retries must remain distinguishable. A before/after difference alone is not a causal effect.
 5. **AI-written content still needs course review.** Scenario rationale, terminology and the toy model's limits require verification against the actual course material.
 
-## What the participant should add
+## Evidence still to be added
 
 - The course source that confirms each main concept.
-- Any actual Scopus AI / NotebookLM steps, with source pages and corrected extraction errors, if performed later.
-- One concrete peer observation, the change it motivated and the recheck result.
-- The lecturer's actual review status and date.
-- The final commit or version shown in the video.
-
-Do not invent prompts, article readings, test participants, endorsements or numerical improvements. The meaningful AI contribution is the documented design–critique–revision process and its verified output.
+- At least one peer observation, the change it led to and the recheck result.
+- Lecturer review status and date, if a review takes place.
+- The final version shown in the demo video.
 
 ## Research follow-up — 5 November 2026
 
@@ -56,7 +71,7 @@ Screening correction: Scopus AI reference 8, *Phishing URL Classification in Cyb
 
 Citation follow-up from reference 9 identified the open-access review **Jampen et al. (2020), DOI 10.1186/s13673-020-00237-7**. Relevant full-text sections were read. The publisher PDF was downloaded locally. NotebookLM could not import its web/PDF URLs, and direct file upload lacked browser permission. Its full PDF text was extracted without AI summarisation and imported using Copied text; one usable source was confirmed. No Libquest request was made because this review is openly available.
 
-Research-to-design check (review sections: Feedback, Knowledge retention, Implications for anti-phishing training tools): contextual explanations support the existing decision feedback; progression supports the difficulty guidance; recurring training motivates later follow-up, which the current same-session recall does not measure. These are design links, not measured effects of SignalLab.
+Research-to-design check (review sections: Feedback, Knowledge retention, Implications for anti-phishing training tools): contextual explanations support the existing decision feedback; progression supports the difficulty guidance; recurring training motivates later follow-up, which the current same-session recall does not measure. These are design links, not measured effects of InboxLens.
 
 NotebookLM was asked to provide a cited evidence table, separate findings from design proposals, suggest three elements and finish with a five-line Prompt 1 summary. The notebook remains in the participant’s account; its contents are not publicly shared.
 
@@ -91,4 +106,8 @@ Following the desktop interaction audit, the participant requested another refin
 
 ## Interaction motion refinement — 23 December 2026
 
-The participant requested the installed **transitions-dev** skill. Selected Transitions.dev recipes (button press/hover, sliding navigation, panel reveal, subtle digits, native accordion, dropdown, modal and toast) are integrated into SignalLab, with a two-axis FLIP adaptation for existing policy message routing. The selected CSS snippets retain their reduced-motion guards; timing and easing are shared semantic tokens. Copyright © 2026 Jakub Antalik / Transitions.dev; [terms](https://transitions.dev/terms.html). These are used within this website, not redistributed as an animation collection. The Three.js field desk and educational clue motion remain; duplicate GSAP button, warning-preview, modal and toast entrances are removed. No third-party runtime network request was introduced. Core scenarios, scoring, storage and published video are unchanged.
+The participant requested the installed **transitions-dev** skill. Selected Transitions.dev recipes (button press/hover, sliding navigation, panel reveal, subtle digits, native accordion, dropdown, modal and toast) are integrated into InboxLens, with a two-axis FLIP adaptation for existing policy message routing. The selected CSS snippets retain their reduced-motion guards; timing and easing are shared semantic tokens. Copyright © 2026 Jakub Antalik / Transitions.dev; [terms](https://transitions.dev/terms.html). These are used within this website, not redistributed as an animation collection. The Three.js field desk and educational clue motion remain; duplicate GSAP button, warning-preview, modal and toast entrances are removed. No third-party runtime network request was introduced. Core scenarios, scoring, storage and published video are unchanged.
+
+## Documentation tidy-up — 29 December 2026
+
+Claude was asked to tidy the README files, this log and the product name. It shortened both READMEs, added the prompt examples above from repository records and replaced the earlier working name in documents. The simulator code and teaching content were not changed.

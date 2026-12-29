@@ -1,59 +1,84 @@
 # InboxLens
 
-**The human side of cybersecurity.** An interactive learning simulator connecting phishing decisions, security-interface design and warning-policy trade-offs.
+**The human side of cybersecurity.** An interactive simulator that helps students decide what to do with a suspicious email, and shows what a warning system gains and loses when its sensitivity changes.
 
-Built for the FTSM Simulator Challenge, with an English learner interface. This repository contains the Sky Cobalt development update (22 December 2026); GitHub Pages publishing is configured from the `gh-pages` branch.
+FTSM Interactive Learning Simulator Challenge 2026 · TK2233 Cybersecurity · English interface
 
-**[Open the simulator](https://totolindev.github.io/signallab-hci-security/)** · **[Watch the previous 2–3 minute demo](https://totolindev.github.io/signallab-hci-security/demo.html)**
+**[Open the simulator](https://totolindev.github.io/signallab-hci-security/)** · [Repository](https://github.com/TotoLinDev/signallab-hci-security)
 
-## Try it
+## The idea
 
-Download or clone the repository and open **[dist/index.html](dist/index.html)** in a browser. The simulator is self-contained and works without installing dependencies. GitHub's file preview shows source code; download the file to run it.
+How can a security interface help people make safer decisions without interrupting them unnecessarily?
 
-For a local web preview, run `python3 -m http.server 8767 --directory dist` from this repository, then open `http://localhost:8767/`.
+A learner first judges individual emails, then takes the designer's side and tunes the warning rule that flags them.
 
-## What learners do
+## What you can do
 
-- Start in the campus investigation room and open one of six illustrated case files.
-- Move through inspection, decision and explanation one step at a time. Hints and settings remain available on demand.
-- Use **Practice**, **Experiments** and **My notebook** as the three main navigation choices; research remains available through a secondary guide link.
-- Inspect six fictional campus messages and compare three warning designs.
-- Predict a warning-policy outcome, adjust the threshold and costs, and trace all eight synthetic messages through the calculation.
-- Pin a policy for comparison and see the trade-off between missed threats and unnecessary interruptions.
-- Apply the ideas to three fresh cases, selecting both an action and a reason before feedback is revealed.
-- Review first attempts, recall key principles and export a local learning record.
+| Activity | What you do | What you learn |
+|---|---|---|
+| Practice (6 emails) | Inspect the sender and link, choose an action, read the explanation | Judge by evidence and known context; verify when unsure |
+| Warning design | Compare three warnings on the same email | Why visible evidence and a clear next step matter |
+| Warning policy (8 emails) | Predict, move the alert threshold, trace each score and cost | Fewer missed threats can mean more false alarms |
+| Transfer check (3 new cases) | Choose an action and a reason without hints | Apply the ideas to unfamiliar messages |
+| My notebook | Review attempts, answer recall questions, export a record | Revisit what was missed |
 
-## Project materials
+Difficulty suggestions adjust after two decisions in a row, and Mira offers hints.
 
-| Material | Location |
+## Learning objectives
+
+- Tell a display name apart from the real sender or link destination.
+- Explain why HTTPS or a believable story does not prove a message is genuine.
+- Choose a proportionate action, including checking through a known contact.
+- Trace how a warning threshold changes missed threats and false alarms.
+
+## Run it
+
+Open [`dist/index.html`](dist/index.html) in a modern browser. No installation, account or server is needed.
+
+## Competition criteria
+
+From the [official teaching kit](https://nazatulainiabdmajid.github.io/kit-cabaran-simulator-FTSM/):
+
+| Criterion | Marks | Where to look |
+|---|---:|---|
+| Concept and content accuracy | 25 | Explanations, score traces, [validation record](dist/VALIDATION.md) |
+| Interactivity and functionality | 25 | Evidence inspection, adjustable threshold and costs |
+| Learning value | 20 | Predict, observe, explain, transfer, recall |
+| Creativity and innovation | 15 | Links a personal security decision with warning design |
+| Meaningful use of generative AI | 10 | [AI design log](dist/AI-DESIGN-LOG.md) |
+| Documentation and video | 5 | This page and the demo video |
+
+## Research
+
+- Dawkins & Jacobs (2023), [NIST Phish Scale User Guide](https://doi.org/10.6028/NIST.TN.2276): message cues and recipient context.
+- Jampen et al. (2020), [review of anti-phishing training](https://doi.org/10.1186/s13673-020-00237-7): contextual feedback, progression and review.
+- Egelman, Cranor & Hong (2008), [You've Been Warned](https://doi.org/10.1145/1357054.1357219): security-warning interfaces.
+
+## Use of generative AI
+
+Generative AI helped with scenarios, interface design, implementation, illustrations and revision. The [AI design log](dist/AI-DESIGN-LOG.md) records what was asked, what was produced and what was corrected.
+
+## Limits
+
+- All emails, people and domains are fictional. No link opens a real site and no credentials are collected.
+- Scores, costs and cue weights are teaching examples, not a real detector or NIST ratings.
+- Practice results do not prove that learning improved. Course-content review and peer trials are still to be recorded.
+- Progress is stored only in the browser.
+
+## Team
+
+| Name | Role |
 |---|---|
-| Complete simulator and source | [dist/index.html](dist/index.html) |
-| Learning objectives, references and rubric mapping | [Project guide](dist/README.md) |
-| 2–3 minute demonstration script | [Demo script](dist/DEMO-SCRIPT.md) |
-| Software checks and pending human review | [Validation record](dist/VALIDATION.md) |
-| AI contribution and design iterations | [AI design log](dist/AI-DESIGN-LOG.md) |
+| LIN WANZHOU | Team lead |
+| ARFAN | Team member |
+| ZHANG SHENGBAI | Team member |
 
-Run `node scripts/check.cjs` to check JavaScript syntax and the actual embedded policy model against hand-calculated expectations.
+## Demo video
 
-The updated interface uses a light sky-blue/cobalt design, original campus photographs, a three-step learning path and responsive layouts. The optional Three.js field desk uses GSAP motion with a static fallback, system reduced-motion support; effects are enabled by default without an in-app toggle. All runtime code and optimized case images are embedded in the standalone HTML. Editable sources are in [motion/README.md](motion/README.md) and `ui/`; rebuild with `node motion/build.cjs`.
+A new 2–3 minute video of the final version will be added. The [earlier demo](dist/demo.html) shows a previous interface.
 
-## Competition focus
+## For developers
 
-Six fictional campus message illustrations depict a student account, library, scholarship, timetable, research invitation and deceptive domain. Their artwork supplies context, not correct answers. The learning sequence includes optional performance-based difficulty guidance, a prediction-gated threshold experiment, a three-case transfer exercise and returning review of missed recall items.
+Run `node scripts/check.cjs` and `node scripts/check-sky.cjs` to check the code and the policy calculations. Editable motion and style sources are in [motion/README.md](motion/README.md) and `ui/`; rebuild with `node motion/build.cjs`. The live site is served from the `gh-pages` branch.
 
-The [official teaching kit](https://nazatulainiabdmajid.github.io/kit-cabaran-simulator-FTSM/#hantar) allocates **25% accuracy, 25% interactivity/functionality, 20% learning value, 15% creativity, 10% meaningful generative AI use and 5% documentation/video**. Creativity is one part of the score.
-
-Policy scores and costs are explicitly synthetic teaching fixtures, not a real detector or NIST Phish Scale ratings. Practice results are not proof of learning improvement. Actual peer trials, course-content review, participant details, participant review of the demo remain to be completed.
-
-## Teacher’s workflow — status updated 22 December 2026
-
-Follow the [teaching kit](https://nazatulainiabdmajid.github.io/kit-cabaran-simulator-FTSM/#hantar) in this order. Completed implementation does not replace the research and human checks.
-
-1. **Choose:** **TK2233 Cybersecurity × HCI**, focusing on phishing decisions and warning interfaces. Confirm the exact course concept against lecture material. Registration status is unconfirmed; the listed registration deadline of 18 December 2026 has passed.
-2. **Research and build:** The simulator is implemented. UKM Library / Scopus AI research and a NotebookLM full-text extraction were performed on 5 November 2026 as a follow-up to the prototype. See the AI design log for screening corrections and the open-access source. The reviewed five-line summary has now been applied through the staged follow-up documented in [Teacher steps](dist/TEACHER-STEPS.md); the original build is not relabelled as that process.
-3. **Check and test:** Automated policy calculations and selected browser journeys have passed. Finish the five manual checks, actual classmate trials and lecturer confirmation using the validation record.
-4. **Prepare submission:** Repository and Pages publishing are configured; short documentation and the video script exist. The existing approximately 2 minute 54 second guided demo documents the previous UI. A new final-build video is deliberately deferred; participant review remains pending. Finish preparation by 3 January 2027; submit during 4–17 January 2027.
-
-The kit says one entry per student and no live presentation. Confirm how any group coursework maps to the individual competition entry.
-
-Teacher sequence and topic adaptations: [Prompt 1–5 and checks](dist/TEACHER-STEPS.md).
+Challenge details: [FTSM announcement](https://www.ftsm.ukm.my/cabaransimulator/).

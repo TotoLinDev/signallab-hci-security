@@ -1,4 +1,4 @@
-# SignalLab observatory and motion
+# InboxLens observatory and motion
 
 The runtime is embedded in [the standalone simulator](../dist/index.html). This directory contains editable sources and a reproducible build; it is not required when opening the downloaded HTML.
 
